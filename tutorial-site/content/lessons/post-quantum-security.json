@@ -1,0 +1,114 @@
+{
+  "id": "post-quantum-security",
+  "category": "security-and-governance",
+  "title": "Post-quantum cryptography for AI teams",
+  "level": "Intermediate",
+  "new": true,
+  "description": "Why advances in AI and quantum computing are speeding up the move to post-quantum cryptography, and the practical steps an AI team can take now.",
+  "prerequisites": "Secure AI applications and Production secrets.",
+  "objectives": [
+    "Explain why public-key cryptography needs replacing and what 'harvest now, decrypt later' means",
+    "Name the NIST post-quantum standards and what each is for",
+    "Build a cryptography inventory for an AI application",
+    "Explain crypto-agility and plan a staged migration"
+  ],
+  "explanation": [
+    "Most secure connections, signed tokens, and software updates rely on public-key algorithms such as RSA and elliptic-curve cryptography. A large enough quantum computer could break them. Attackers can also record encrypted traffic today and decrypt it later, which is called 'harvest now, decrypt later'. Data that must stay confidential for years, such as health records, contracts, or model weights, is at risk even before such a computer exists.",
+    "NIST published its first post-quantum standards in August 2024. FIPS 203 (ML-KEM) is for key establishment, the step that agrees a shared secret for encryption. FIPS 204 (ML-DSA) and FIPS 205 (SLH-DSA) are for digital signatures. Browsers, operating systems, and cloud providers already support hybrid key exchange, which combines a classical and a post-quantum algorithm so a connection stays safe if either one holds.",
+    "AI has made this more urgent. On 5 December 2026, Anthropic and OpenAI stated that unreleased models had helped their researchers find weaknesses in the mathematics behind some widely used cryptography. The statement said the findings do not affect NIST's post-quantum standards and are not an immediate threat to the public. Both companies moved their own post-quantum migration forward to the first half of 2027. Help Net Security also reported that a 2 December NSA advisory told National Security System owners to speed up the transition. The algorithms affected have not been named, so the sensible response is preparation, not panic.",
+    "For an AI team, start with an inventory: TLS on your APIs and model endpoints, JWTs and API-key signing, encryption of stored data and backups, code and model signing, VPNs, and every third-party service you send data to. Rank each item by how long the protected data must stay secret and how hard the item is to change. Build crypto-agility, meaning you can swap algorithms through configuration and maintained libraries instead of hard-coded choices. Turn on hybrid post-quantum TLS where your platform supports it. Ask vendors and model providers for their migration timelines, and add post-quantum readiness to your security reviews."
+  ],
+  "terms": [
+    {
+      "term": "Harvest now, decrypt later",
+      "definition": "Recording encrypted data today in order to decrypt it once a future capability can break the encryption."
+    },
+    {
+      "term": "ML-KEM",
+      "definition": "The NIST post-quantum key-encapsulation standard (FIPS 203) used to agree shared encryption keys."
+    },
+    {
+      "term": "ML-DSA",
+      "definition": "The NIST lattice-based post-quantum digital signature standard (FIPS 204)."
+    },
+    {
+      "term": "Hybrid key exchange",
+      "definition": "Combining a classical and a post-quantum algorithm so a connection stays secure if either remains unbroken."
+    },
+    {
+      "term": "Crypto-agility",
+      "definition": "Designing systems so cryptographic algorithms can be replaced through configuration or library updates rather than rewrites."
+    }
+  ],
+  "example": "A fictional legal-tech startup stores client contracts and sends them to a hosted model for summarization. Its inventory finds TLS at the load balancer, RS256-signed session tokens, encrypted database backups kept for ten years, and two third-party APIs. It enables hybrid post-quantum TLS on the load balancer, which its cloud provider supports. It moves token signing into a shared library so the algorithm can be changed in one place, and it asks both API vendors for their post-quantum roadmaps. The ten-year backups go first on the risk list.",
+  "mistakes": [
+    "Waiting for a large quantum computer to exist, even though data recorded today may be decrypted later.",
+    "Treating the December 2026 statement as proof that all encryption is broken now.",
+    "Hard-coding algorithm choices throughout the codebase instead of centralizing them.",
+    "Inventorying only your own code and forgetting vendors, model providers, and backups."
+  ],
+  "exercise": "List every place an AI application you know uses cryptography, including vendors. For each, note the algorithm if you know it, how long the protected data must stay secret, and who controls the change. Mark the three items you would migrate first and explain why.",
+  "order": 5,
+  "minutes": 13,
+  "reviewed": "2026-12-10",
+  "code": [],
+  "questions": [
+    {
+      "id": "post-quantum-security-1",
+      "type": "Conceptual",
+      "question": "What does 'harvest now, decrypt later' mean?",
+      "answer": "Attackers record encrypted data today so they can decrypt it once future capabilities can break the encryption.",
+      "distractor": "Encrypted data is automatically deleted after a set time so it cannot be read later."
+    },
+    {
+      "id": "post-quantum-security-2",
+      "type": "Conceptual",
+      "question": "What is FIPS 203 (ML-KEM) used for?",
+      "answer": "Post-quantum key establishment, agreeing a shared secret that is then used for encryption.",
+      "distractor": "Compressing model weights so they download faster."
+    },
+    {
+      "id": "post-quantum-security-3",
+      "type": "Practical",
+      "question": "What is the first practical step in a post-quantum migration for an AI application?",
+      "answer": "Build an inventory of where cryptography is used, including vendors and backups, and rank items by data lifetime and difficulty of change.",
+      "distractor": "Rewrite all cryptographic code by hand using a new algorithm you design yourself."
+    },
+    {
+      "id": "post-quantum-security-4",
+      "type": "Scenario-based",
+      "question": "Your cloud load balancer supports hybrid post-quantum TLS. Why might you enable it now?",
+      "answer": "It protects traffic against future decryption while keeping classical security, so the connection stays safe if either algorithm holds.",
+      "distractor": "It replaces the need for any other security controls, such as authentication or access control."
+    },
+    {
+      "id": "post-quantum-security-5",
+      "type": "Interview",
+      "question": "What is crypto-agility and why does it matter now?",
+      "answer": "The ability to change cryptographic algorithms through configuration or maintained libraries, which lets you respond quickly as standards and threats change.",
+      "distractor": "Choosing one algorithm permanently so the system never has to change."
+    }
+  ],
+  "sources": [
+    {
+      "title": "NIST: FIPS 203, Module-Lattice-Based Key-Encapsulation Mechanism Standard",
+      "url": "https://csrc.nist.gov/pubs/fips/203/final"
+    },
+    {
+      "title": "NIST: FIPS 204, Module-Lattice-Based Digital Signature Standard",
+      "url": "https://csrc.nist.gov/pubs/fips/204/final"
+    },
+    {
+      "title": "NIST: Post-quantum cryptography project",
+      "url": "https://csrc.nist.gov/projects/post-quantum-cryptography"
+    },
+    {
+      "title": "Anthropic: Joint statement from Anthropic and OpenAI on recent advances in cryptography",
+      "url": "https://www.anthropic.com/news/joint-statement-cryptography"
+    },
+    {
+      "title": "Help Net Security: AI models found flaws in internet cryptography, OpenAI and Anthropic confirmed",
+      "url": "https://www.helpnetsecurity.com/2026/12/07/openai-anthropic-ai-models-cryptography-flaws/"
+    }
+  ]
+}

@@ -10,10 +10,11 @@ import { questionsView } from './views/questions.js';
 import { searchView } from './views/search.js';
 import { pathsView, pathView, projectsView, projectView } from './views/paths.js';
 import { myLearningView } from './views/mylearning.js';
+import { practiceView } from './views/practice.js';
 import { notFoundView } from './views/notfound.js';
 
 const NAV = [
-  ['/', 'Home', 'house'], ['/library', 'Topics', 'library'], ['/questions', 'Q&A', 'circle-help'],
+  ['/', 'Home', 'house'], ['/library', 'Topics', 'library'], ['/questions', 'Q&A', 'circle-help'], ['/practice', 'Practice', 'layers'],
   ['/paths', 'Paths', 'route'], ['/projects', 'Projects', 'hammer'], ['/my-learning', 'My learning', 'graduation-cap']
 ];
 
@@ -74,6 +75,7 @@ function resolve({ segments, params }) {
     case 'library': return libraryView(params);
     case 'lesson': return lessonView(id);
     case 'questions': return questionsView(params);
+    case 'practice': return practiceView(params);
     case 'search': return searchView(params);
     case 'paths': return id ? pathView(id) : pathsView();
     case 'projects': return id ? projectView(id) : projectsView();

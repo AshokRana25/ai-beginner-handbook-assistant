@@ -12,7 +12,8 @@ export async function loadContent() {
   if (!res.ok) throw new Error(`Content request failed (${res.status})`);
   const json = await res.json();
   Object.assign(data, json);
-  data.questions = data.lessons.flatMap(l => l.questions.map(q => ({ ...q, lesson: l, category: l.category, level: l.level, roles: l.roles })));
+  const withLesson = (l, extra) => q => ({ ...q, extra, lesson: l, category: l.category, level: l.level, roles: l.roles });
+  data.questions = data.lessons.flatMap(l => [...l.questions.map(withLesson(l, false)), ...(l.practice ?? []).map(withLesson(l, true))]);
   data.lessons.forEach(l => byId.lesson.set(l.id, l));
   data.categories.forEach(c => {
     c.lessons = data.lessons.filter(l => l.category === c.id);

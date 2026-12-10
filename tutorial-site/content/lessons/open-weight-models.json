@@ -1,0 +1,110 @@
+{
+  "id": "open-weight-models",
+  "category": "generative-ai",
+  "title": "Open-weight models and running AI locally",
+  "level": "Intermediate",
+  "new": true,
+  "description": "When to choose a downloadable model over a hosted API, how quantization makes it fit, and what licenses and model cards tell you.",
+  "prerequisites": "What is a large language model? and Inference, serving & latency.",
+  "objectives": [
+    "Distinguish open-weight, open-source, and closed hosted models",
+    "Weigh privacy, cost, control, and quality when choosing local or hosted inference",
+    "Explain how quantization and mixture-of-experts affect memory and speed",
+    "Read a model card and license before using a model in a product"
+  ],
+  "explanation": [
+    "An open-weight model publishes its trained parameters so anyone can download and run it. That is not the same as open source. The Open Source Initiative's Open Source AI Definition also expects enough information about training data and code to study and rebuild the system. Many popular models release weights under custom licenses that limit use, such as user caps, acceptable-use rules, or bans on training competing models. Others, including some research releases, publish weights, data, and code together. Always read the license, not just the word 'open' in a headline.",
+    "Running a model yourself gives you control. Data can stay on your own hardware, you choose when to upgrade, and you can fine-tune or constrain the model freely within the license. The costs are hardware, operations, and usually some loss of quality compared with the strongest hosted models. A small local model can be a good fit for private document triage, offline field tools, or high-volume simple tasks. A hosted frontier model may still be better for hard reasoning. Many teams use both and route each request by task.",
+    "Memory is the main constraint. A model's weights take roughly parameters × bytes per parameter. Eight billion parameters at 16-bit precision need about 16 GB before any working memory for the context. Quantization stores weights at lower precision, such as 8-bit or 4-bit, which cuts memory by two to four times with some quality loss that you should measure. Mixture-of-experts (MoE) models, often named like '35B-A3B', have many parameters in total but activate only a few billion per token. They run faster than their size suggests, but all weights still need to fit in memory.",
+    "Tools such as llama.cpp and Ollama run quantized models on laptops and servers, and the Hugging Face Hub hosts model cards and files. A model card should state intended uses, limitations, evaluation results, training data notes, and the license. Treat downloaded weights like any other third-party dependency. Get them from the official publisher, pin the version or file hash, prefer safe formats such as safetensors or GGUF over pickle files, and run your own evaluation and safety tests before you use the model in a product."
+  ],
+  "terms": [
+    {
+      "term": "Open-weight model",
+      "definition": "A model whose trained parameters are published for download, under a license that may still restrict use."
+    },
+    {
+      "term": "Quantization",
+      "definition": "Storing model weights at lower numeric precision to reduce memory and increase speed, usually with some quality loss."
+    },
+    {
+      "term": "Mixture of experts (MoE)",
+      "definition": "An architecture that routes each token through a small subset of expert layers, so only part of the model is active per token."
+    },
+    {
+      "term": "Model card",
+      "definition": "Documentation describing a model's intended use, limitations, evaluation, training data notes, and license."
+    },
+    {
+      "term": "GGUF",
+      "definition": "A file format used by llama.cpp and related tools to store quantized models for local inference."
+    }
+  ],
+  "example": "A fictional clinic network wants to summarize internal shift notes without sending them to an external service. The team tests two open-weight models of 8 and 30 billion parameters at 4-bit quantization on 50 de-identified notes. The 30B mixture-of-experts model fits on one workstation GPU and scores close to a hosted model on their rubric. The team checks the license for commercial use, pins the exact model file hash, and keeps a hosted model as a fallback for long or unusual notes.",
+  "mistakes": [
+    "Assuming 'open' means you can use the model commercially without reading the license.",
+    "Estimating memory from active parameters of an MoE model and forgetting that all weights must be loaded.",
+    "Quantizing aggressively without measuring the quality loss on your own tasks.",
+    "Downloading weights from unofficial mirrors or in unsafe formats without verifying the source."
+  ],
+  "exercise": "Pick one open-weight model on the Hugging Face Hub. From its model card, record the parameter count, license name, one permitted and one restricted use, and the stated limitations. Then estimate memory needs at 16-bit and 4-bit precision using parameters × bytes per parameter.",
+  "order": 7,
+  "minutes": 14,
+  "reviewed": "2026-12-10",
+  "code": [],
+  "questions": [
+    {
+      "id": "open-weight-models-1",
+      "type": "Conceptual",
+      "question": "How is an open-weight model different from an open-source AI system?",
+      "answer": "Open-weight only means the parameters are downloadable; open source also expects enough data and code information to study and rebuild it, under a permissive license.",
+      "distractor": "They are identical terms, so any downloadable model meets the Open Source AI Definition."
+    },
+    {
+      "id": "open-weight-models-2",
+      "type": "Practical",
+      "question": "Roughly how much memory do the weights of an 8-billion-parameter model need at 16-bit precision?",
+      "answer": "About 16 GB, because each parameter takes two bytes, plus extra memory for the context.",
+      "distractor": "About 8 MB, because each billion parameters needs one megabyte."
+    },
+    {
+      "id": "open-weight-models-3",
+      "type": "Conceptual",
+      "question": "What does the 'A3B' in a model name like '35B-A3B' usually indicate?",
+      "answer": "It is a mixture-of-experts model with about 3 billion parameters active per token out of 35 billion in total.",
+      "distractor": "It is version A3 of a model trained for 35 billion seconds."
+    },
+    {
+      "id": "open-weight-models-4",
+      "type": "Scenario-based",
+      "question": "Legal says patient notes must not leave your network, but the best model is a hosted API. What is a sensible approach?",
+      "answer": "Evaluate open-weight models running on your own hardware against your quality bar, and check each license before choosing.",
+      "distractor": "Send the notes to the hosted API anyway, because the provider's model is more accurate."
+    },
+    {
+      "id": "open-weight-models-5",
+      "type": "Interview",
+      "question": "What checks would you run before putting a downloaded model into production?",
+      "answer": "Confirm the license, download from the official source, pin the file hash, use a safe format, and run our evaluation and safety tests.",
+      "distractor": "None, because open models are reviewed by the community and are therefore always safe."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Open Source Initiative: The Open Source AI Definition",
+      "url": "https://opensource.org/ai/open-source-ai-definition"
+    },
+    {
+      "title": "Hugging Face Hub: Model cards",
+      "url": "https://huggingface.co/docs/hub/model-cards"
+    },
+    {
+      "title": "llama.cpp on GitHub",
+      "url": "https://github.com/ggml-org/llama.cpp"
+    },
+    {
+      "title": "Ollama documentation",
+      "url": "https://docs.ollama.com/"
+    }
+  ]
+}

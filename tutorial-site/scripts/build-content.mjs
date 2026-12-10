@@ -59,6 +59,22 @@ for (const key of ['categories', 'paths', 'projects']) {
 abortIfInvalid();
 const categoryIds = new Set(site.categories.map(c => c.id));
 
+// Validates one question and adds the shuffled quiz options.
+function checkQuestion(q, qWhere) {
+  if (!q || typeof q !== 'object') { fail(qWhere, 'must be an object'); return null; }
+  for (const key of ['id', 'question', 'answer', 'distractor']) if (!nonEmptyString(q[key])) fail(qWhere, `"${key}" is required`);
+  if (!TYPES.includes(q.type)) fail(qWhere, `type must be one of ${TYPES.join(', ')}`);
+  if (!isId(q.id)) fail(qWhere, 'id must be a lowercase slug');
+  if (nonEmptyString(q.answer) && nonEmptyString(q.distractor) && q.answer.trim() === q.distractor.trim()) fail(qWhere, 'answer and distractor must differ');
+  if (questionIds.has(q.id)) fail(qWhere, `duplicate question id "${q.id}"`);
+  if (questionTexts.has(q.question)) fail(qWhere, 'duplicate question text');
+  questionIds.add(q.id);
+  questionTexts.add(q.question);
+  const correct = hash(q.id ?? '') % 2;
+  const options = correct ? [q.distractor, q.answer] : [q.answer, q.distractor];
+  return { id: q.id, type: q.type, question: q.question, answer: q.answer, options, correct };
+}
+
 const lessonFiles = fs.readdirSync(path.join(contentDir, 'lessons')).filter(f => f.endsWith('.json'));
 const lessons = [];
 const questionIds = new Set();
@@ -112,24 +128,22 @@ for (const file of lessonFiles) {
   }
 
   if (!Array.isArray(l.questions) || l.questions.length !== 5) fail(where, 'exactly five questions are required');
-  const questions = (Array.isArray(l.questions) ? l.questions : []).map((q, i) => {
-    const qWhere = `${where} question ${i + 1}`;
-    if (!q || typeof q !== 'object') { fail(qWhere, 'must be an object'); return null; }
-    for (const key of ['id', 'question', 'answer', 'distractor']) if (!nonEmptyString(q[key])) fail(qWhere, `"${key}" is required`);
-    if (!TYPES.includes(q.type)) fail(qWhere, `type must be one of ${TYPES.join(', ')}`);
-    if (!isId(q.id)) fail(qWhere, 'id must be a lowercase slug');
-    if (nonEmptyString(q.answer) && nonEmptyString(q.distractor) && q.answer.trim() === q.distractor.trim()) fail(qWhere, 'answer and distractor must differ');
-    if (questionIds.has(q.id)) fail(qWhere, `duplicate question id "${q.id}"`);
-    if (questionTexts.has(q.question)) fail(qWhere, 'duplicate question text');
-    questionIds.add(q.id);
-    questionTexts.add(q.question);
-    const correct = hash(q.id ?? '') % 2;
-    const options = correct ? [q.distractor, q.answer] : [q.answer, q.distractor];
-    return { id: q.id, type: q.type, question: q.question, answer: q.answer, options, correct };
-  });
+  if (l.new !== undefined && typeof l.new !== 'boolean') fail(where, '"new" must be true or false');
+  const questions = (Array.isArray(l.questions) ? l.questions : []).map((q, i) => checkQuestion(q, `${where} question ${i + 1}`));
 
   lessons.push({ ...l, code, questions });
 }
+
+// Extra practice questions: content/practice.json maps a lesson id to a list of questions.
+const practice = readJson(path.join(contentDir, 'practice.json')) ?? {};
+for (const [lessonId, list] of Object.entries(practice)) {
+  const lesson = lessons.find(l => l.id === lessonId);
+  const where = `content/practice.json "${lessonId}"`;
+  if (!lesson) { fail(where, 'unknown lesson'); continue; }
+  if (!Array.isArray(list) || !list.length) { fail(where, 'must be a non-empty list of questions'); continue; }
+  lesson.practice = list.map((q, i) => checkQuestion(q, `${where} question ${i + 1}`));
+}
+for (const l of lessons) l.practice ??= [];
 
 const categoryOrder = site.categories.map(c => c.id);
 lessons.sort((a, b) => categoryOrder.indexOf(a.category) - categoryOrder.indexOf(b.category) || a.order - b.order);

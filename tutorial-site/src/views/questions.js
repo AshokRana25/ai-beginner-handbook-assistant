@@ -44,7 +44,7 @@ export function questionsView(params) {
     html: `<div class="container page narrow">
       ${breadcrumbs([['Home', '#/'], ['Questions & answers']])}
       <header class="page-head"><h1 tabindex="-1">Questions & answers</h1>
-        <p class="lead">${data.questions.length} conceptual, practical, scenario-based, and interview questions. Select a question to reveal its answer.</p></header>
+        <p class="lead">${data.questions.length} conceptual, practical, scenario-based, and interview questions. Select a question to reveal its answer, or <a href="#/practice">test yourself in practice mode</a>.</p></header>
       <form class="filters filters-wrap" role="search" aria-label="Filter questions">
         <div class="field grow full"><label for="qa-q">Search questions and answers</label>
           <div class="input-icon">${icon('search', 18)}<input id="qa-q" name="q" type="search" value="${esc(state.q)}" placeholder="e.g. context window, precision, approval" autocomplete="off"></div></div>

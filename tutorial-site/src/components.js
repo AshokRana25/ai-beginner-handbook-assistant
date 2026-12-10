@@ -21,7 +21,7 @@ export function lessonCard(l, query = '') {
     <div class="card-top"><span class="eyebrow">${icon(cat.icon, 16)} ${esc(cat.name)}</span>${bookmarkButton('lesson', l.id, l.title)}</div>
     <h3><a class="stretched" href="#/lesson/${esc(l.id)}">${highlight(l.title, query)}</a></h3>
     <p>${highlight(l.description, query)}</p>
-    <div class="meta">${levelBadge(l.level)}<span>${icon('clock', 15)} ${l.minutes} min</span>${done ? `<span class="done">${icon('circle-check', 15)} Completed</span>` : ''}</div>
+    <div class="meta">${l.new ? '<span class="badge badge-new">New</span>' : ''}${levelBadge(l.level)}<span>${icon('clock', 15)} ${l.minutes} min</span>${done ? `<span class="done">${icon('circle-check', 15)} Completed</span>` : ''}</div>
   </article>`;
 }
 
@@ -34,7 +34,7 @@ export function questionItem(q, query = '', { showLesson = true, idPrefix = '' }
   const cat = getCategory(q.category);
   return `<details class="qa" id="q-${esc(idPrefix)}${esc(q.id)}">
     <summary><span class="qa-q">${highlight(q.question, query)}</span>
-      <span class="chips"><span class="chip">${esc(q.type)}</span>${levelBadge(q.level)}<span class="chip chip-quiet">${esc(cat.name)}</span></span></summary>
+      <span class="chips"><span class="chip">${esc(q.type)}</span>${levelBadge(q.level)}<span class="chip chip-quiet">${esc(cat.name)}</span>${q.extra ? '<span class="chip chip-new">Practice bank</span>' : ''}</span></summary>
     <div class="qa-body"><p>${highlight(q.answer, query)}</p>
       <div class="qa-foot">${showLesson ? `<a href="#/lesson/${esc(q.lesson.id)}">${icon('book-open', 16)} From: ${esc(q.lesson.title)}</a>` : '<span></span>'}${bookmarkButton('question', q.id, q.question)}</div>
     </div>

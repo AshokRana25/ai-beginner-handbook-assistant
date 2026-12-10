@@ -1,0 +1,106 @@
+{
+  "id": "context-engineering",
+  "category": "prompt-engineering",
+  "title": "Context engineering for AI agents",
+  "level": "Intermediate",
+  "new": true,
+  "description": "Decide what goes into a model's context window at each step, and keep long-running agents focused, affordable, and fast.",
+  "prerequisites": "Writing better prompts and Agent workflows.",
+  "objectives": [
+    "Explain why context is a limited budget even with very large windows",
+    "Apply techniques such as just-in-time retrieval, compaction, and structured notes",
+    "Order context so prompt caching can reduce cost and latency",
+    "Design tool results that give the model what it needs and nothing more"
+  ],
+  "explanation": [
+    "Prompt engineering is about writing good instructions. Context engineering is the wider job of choosing everything the model sees at each step: the system prompt, tool definitions, retrieved documents, earlier messages, tool results, and memory. For an agent that works for many steps, this content changes all the time, and how you manage it often matters more than the wording of any single prompt.",
+    "Bigger context windows do not remove the need for this. Models can find it harder to use details buried in very long contexts, every token costs money and time, and irrelevant material can distract the model from the task. Treat the context as a budget. Include what helps the current step, leave out what does not, and keep important instructions short and easy to find.",
+    "Four techniques cover most needs. Just-in-time retrieval keeps lightweight references, such as file paths, IDs, or search queries, and loads the full content only when a step needs it. Compaction summarizes or removes old turns and bulky tool results when a conversation grows long, keeping decisions, open issues, and key facts. Structured notes let an agent write progress to a file or memory tool outside the context and read it back later. Sub-agents handle a focused subtask in their own clean context and return only a short result.",
+    "Order matters for cost. Prompt caching lets providers reuse the processing of a repeated prefix, so put stable content first: system instructions, tool definitions, and reference documents. Put changing content such as the latest user message and tool results at the end. Design tools with context in mind too. Return concise, relevant fields with clear errors instead of whole database rows or raw HTML, and allow pagination or filters so the agent can ask for more when it needs it."
+  ],
+  "terms": [
+    {
+      "term": "Context window",
+      "definition": "The maximum number of tokens a model can consider in one request, covering instructions, history, and inputs."
+    },
+    {
+      "term": "Compaction",
+      "definition": "Summarizing or dropping older conversation content to free space while keeping essential decisions and facts."
+    },
+    {
+      "term": "Just-in-time retrieval",
+      "definition": "Keeping references in context and loading full content only at the step that needs it."
+    },
+    {
+      "term": "Prompt caching",
+      "definition": "Reusing the processing of an identical prompt prefix across requests to reduce cost and latency."
+    },
+    {
+      "term": "Context rot",
+      "definition": "An informal name for the decline in how well a model uses information as the context grows long and cluttered."
+    }
+  ],
+  "example": "A fictional coding agent kept failing on long tasks because every file it opened stayed in its context. The team changed three things. The agent now lists file paths and reads only the functions it needs. A notes file records the plan and finished steps. After 40 turns, old tool output is compacted into a short summary. The system prompt and tool definitions moved to the front so they can be cached. Task success on their test suite rose, and average cost per task fell by about a third.",
+  "mistakes": [
+    "Pasting entire documents or database dumps into context because the window is large enough.",
+    "Putting changing content before stable instructions, which prevents prompt caching from working.",
+    "Compacting so aggressively that the agent loses decisions, constraints, or unresolved errors.",
+    "Designing tools that return raw, verbose output the model must wade through."
+  ],
+  "exercise": "Take a conversation or agent run you have seen go wrong after many turns. List every kind of content that was in its context, mark each as needed, reference-only, or removable, and rewrite the order so stable content comes first. Note one item you would move into an external notes file.",
+  "order": 5,
+  "minutes": 13,
+  "reviewed": "2026-12-10",
+  "code": [],
+  "questions": [
+    {
+      "id": "context-engineering-1",
+      "type": "Conceptual",
+      "question": "How does context engineering differ from prompt engineering?",
+      "answer": "It manages everything the model sees at each step, including tools, history, retrieved data, and memory, not just the instruction wording.",
+      "distractor": "It is only a new name for choosing a larger context window size."
+    },
+    {
+      "id": "context-engineering-2",
+      "type": "Practical",
+      "question": "How should you order a prompt to benefit from prompt caching?",
+      "answer": "Put stable content such as system instructions, tool definitions, and reference documents first, and changing content last.",
+      "distractor": "Put the newest user message first so the model reads it before anything else."
+    },
+    {
+      "id": "context-engineering-3",
+      "type": "Conceptual",
+      "question": "Why is a very large context window not a reason to include everything?",
+      "answer": "Long, cluttered contexts cost more, add latency, and can make it harder for the model to use the relevant details.",
+      "distractor": "Models always perform best when the window is completely full."
+    },
+    {
+      "id": "context-engineering-4",
+      "type": "Scenario-based",
+      "question": "An agent forgets earlier decisions after a long session. Which technique helps most?",
+      "answer": "Have it write decisions and progress to structured notes outside the context and compact old turns while keeping key facts.",
+      "distractor": "Delete the whole conversation history at random intervals to keep the context small."
+    },
+    {
+      "id": "context-engineering-5",
+      "type": "Interview",
+      "question": "How would you design a tool's output for an agent?",
+      "answer": "Return concise, relevant fields and clear errors, and support filters or pagination so the agent can request more when needed.",
+      "distractor": "Return the full raw response every time so the model can never miss any detail."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Anthropic Engineering: Effective context engineering for AI agents",
+      "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
+    },
+    {
+      "title": "Anthropic: Prompt caching",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+    },
+    {
+      "title": "OpenAI: Prompt caching guide",
+      "url": "https://developers.openai.com/api/docs/guides/prompt-caching"
+    }
+  ]
+}

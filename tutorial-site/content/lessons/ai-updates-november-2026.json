@@ -12,7 +12,7 @@
   ],
   "explanation": [
     "This briefing reflects public reporting up to 25 November 2026. AI news moves quickly and early reports often conflict, so every item below links to a source and should be rechecked before you rely on it. Model names, prices, and availability change; the method at the end of this lesson lasts longer than the list.",
-    "New frontier models. OpenAI announced GPT-6.2 on 17 November 2026 as two models: GPT-6.2 Astra for long, difficult work and GPT-6.2 Sol for everyday tasks, both offered in ChatGPT for paying users and in the API, with a reported 20% cut to Astra's standard API rate. Anthropic started its Claude 5.5 family with Claude Opus 5.5 on 22 September 2026, reported at about 40% lower cost than Opus 5, and followed with Claude Sonnet 5.5 and Claude Haiku 5.5. Google's most recent widely reported Gemini release was a set of cheaper models in July 2026, including Gemini 3.5 Flash-Lite; a new flagship Gemini Pro had not been confirmed. Benchmark figures in launch posts come from the vendors themselves, so treat them as claims until independent evaluations appear.",
+    "New frontier models. OpenAI announced GPT-6.2 on 17 November 2026 as two models: GPT-6.2 Astra for long, difficult work and GPT-6.2 Sol for everyday tasks, both offered in ChatGPT for paying users and in the API, with a reported 20% cut to Astra's standard API rate. Anthropic started its Claude 5.5 family with Claude Opus 5.5 on 22 September 2026, reported at about 40% lower cost than Opus 5, and followed with Claude Sonnet 5.5 and Claude Haiku 5.5. Google announced Gemini 4 Argon, its new frontier model, on 30 September 2026, and added further Gemini 4 tiers in November, including Gemini 4 Neon on 18 November; earlier, in July 2026, it had released cheaper models including Gemini 3.5 Flash-Lite. Benchmark figures in launch posts come from the vendors themselves, so treat them as claims until independent evaluations appear.",
     "Protocols and tooling. The Model Context Protocol (MCP) specification version 2026-07-28 is now the current release. It removes the initialize handshake and session header in favour of a stateless core: each request carries its protocol version and client capabilities, which makes servers easier to run behind ordinary load balancers. Roots, Sampling, and Logging are deprecated, and older versions have a 12-month deprecation window. The MCP lessons on this site already use 2026-07-28; if you follow an older tutorial elsewhere, check which version it targets.",
     "Policy and industry. In the EU, legislators reached a provisional Digital Omnibus agreement in May 2026 that would move most high-risk AI Act obligations from August 2026 to December 2027, and to August 2028 for AI embedded in regulated products; transparency duties were not all postponed, so confirm the adopted text with your legal or compliance team. In the United States, several state lawsuits about generative AI harms were filed in November. On the business side, Anthropic began trading on Nasdaq under the ticker ANT on 19 November 2026. Market news rarely changes how you build, but it can affect vendor roadmaps, pricing, and support commitments.",
     "How to read AI news. Ask four questions before acting. First, who is the source: a primary announcement, independent reporting, or an aggregator repeating others? Second, what is the evidence: a vendor benchmark, an independent evaluation, or your own test? Third, does it change something you depend on: an API, a price, a protocol version, a law that applies to you? Fourth, what is the cheapest way to check: rerun your evaluation set against the new model before switching. If sources disagree, wait for a primary statement rather than choosing the most dramatic version."
@@ -45,7 +45,7 @@
   "exercise": "Pick one item from this briefing that could affect a project you know. Find its primary source, write one sentence on what changed, one on the evidence offered, and one on what you would test before acting. Note the date you checked, because the answer may differ next month.",
   "order": 5,
   "minutes": 10,
-  "reviewed": "2026-11-25",
+  "reviewed": "2026-12-10",
   "code": [],
   "questions": [
     {
@@ -92,6 +92,10 @@
     {
       "title": "TechCrunch: Anthropic releases Claude Opus 5.5",
       "url": "https://techcrunch.com/2026/09/22/anthropic-releases-opus-5-5-with-lower-prices-and-fable-level-performance/"
+    },
+    {
+      "title": "Google: Gemini 4 Argon, our next era of frontier intelligence",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-argon/"
     },
     {
       "title": "TechCrunch: Google releases three new Gemini models",

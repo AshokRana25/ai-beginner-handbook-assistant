@@ -1,0 +1,110 @@
+{
+  "id": "eu-ai-act-2026",
+  "category": "security-and-governance",
+  "title": "The EU AI Act after the Digital Omnibus",
+  "level": "Intermediate",
+  "new": true,
+  "description": "Which AI Act obligations apply now, which moved to 2027 and 2028, and how to map your AI features to the right risk category.",
+  "prerequisites": "Responsible AI basics and Governance & audits.",
+  "objectives": [
+    "Name the AI Act's risk categories and give an example of each",
+    "List the key application dates as amended by the Digital Omnibus on AI",
+    "Map an AI feature to a likely category and the duties that follow",
+    "Know when to involve legal or compliance specialists"
+  ],
+  "explanation": [
+    "The EU AI Act regulates AI systems by risk. Some practices are prohibited outright. High-risk systems, such as AI used in hiring, credit scoring, education, essential services, or safety components of regulated products, must meet requirements for risk management, data governance, documentation, human oversight, accuracy, and robustness. Some systems carry transparency duties, such as telling people they are talking to an AI or marking AI-generated content. Most other AI uses have no specific obligations. Providers of general-purpose AI models also have their own duties. This lesson is an orientation, not legal advice.",
+    "The Digital Omnibus on AI, Regulation (EU) 2026/1744, entered into force on 27 July 2026 and changed several dates. High-risk obligations for Annex III use cases, such as employment, education, and credit, now apply from 2 December 2027. High-risk obligations for AI in products covered by Annex I sector legislation, such as machinery or medical devices, apply from 2 August 2028. Prohibitions that applied from February 2025 still apply, as do general-purpose model duties that applied from August 2025.",
+    "Some obligations were not postponed. Since 2 December 2026, two further practices have been prohibited: AI systems that generate or manipulate realistic intimate images of an identifiable person without explicit consent, and AI systems that generate child sexual abuse material. The Article 50(2) duty for providers of generative AI to mark synthetic audio, image, video, or text output in a machine-readable way applied from 2 August 2026 for new systems. Systems already on the market before then had a transition period that ended on 2 December 2026.",
+    "To apply this to your work, list each AI feature, its purpose, who uses it, and who it affects. Check it against the prohibited list first, then against the high-risk use cases, then the transparency duties. Work out whether you are a provider, because you build or brand the system, or a deployer, because you use it in your work. The duties differ. Record your reasoning and sources. Involve legal or compliance specialists for anything that might be high-risk, because classification depends on details and on guidance that is still developing."
+  ],
+  "terms": [
+    {
+      "term": "Prohibited practice",
+      "definition": "An AI use the AI Act bans outright, such as certain manipulative techniques or social scoring."
+    },
+    {
+      "term": "High-risk AI system",
+      "definition": "An AI system in a listed sensitive use case or regulated product that must meet strict requirements before and during use."
+    },
+    {
+      "term": "Provider",
+      "definition": "The organization that develops an AI system, or has one developed, and places it on the market under its name."
+    },
+    {
+      "term": "Deployer",
+      "definition": "An organization that uses an AI system under its authority in a professional context."
+    },
+    {
+      "term": "Digital Omnibus on AI",
+      "definition": "Regulation (EU) 2026/1744, which amended the AI Act's timelines and added new prohibitions."
+    }
+  ],
+  "example": "A fictional HR software company lists three AI features: a CV-screening ranker, a chatbot that answers benefits questions, and an image generator for job ads. The CV ranker falls under the employment use case in Annex III, so it is likely high-risk, and the team plans compliance work for 2 December 2027. The chatbot has a transparency duty to tell users they are talking to an AI. The image generator must mark its output in a machine-readable way, which already applies. The team records each decision and asks counsel to confirm the high-risk classification.",
+  "mistakes": [
+    "Assuming the Digital Omnibus delayed all AI Act obligations until 2027.",
+    "Classifying by technology, such as 'it uses an LLM', instead of by purpose and context of use.",
+    "Ignoring the difference between provider and deployer duties.",
+    "Relying on a blog summary for a compliance decision instead of the legal text and specialist advice."
+  ],
+  "exercise": "List two AI features you know of, at work or in apps you use. For each, write its purpose and affected people, then decide whether it looks prohibited, high-risk, transparency-only, or minimal risk. Note one fact you would need to confirm with a specialist.",
+  "order": 4,
+  "minutes": 14,
+  "reviewed": "2026-12-10",
+  "code": [],
+  "questions": [
+    {
+      "id": "eu-ai-act-2026-1",
+      "type": "Conceptual",
+      "question": "From when do high-risk obligations apply to Annex III use cases such as hiring and credit, after the Digital Omnibus?",
+      "answer": "From 2 December 2027, with Annex I product-related systems following on 2 August 2028.",
+      "distractor": "They were cancelled entirely, so Annex III systems no longer have any obligations."
+    },
+    {
+      "id": "eu-ai-act-2026-2",
+      "type": "Conceptual",
+      "question": "Which new prohibitions have applied since 2 December 2026?",
+      "answer": "AI that generates realistic intimate images of an identifiable person without explicit consent, and AI that generates child sexual abuse material.",
+      "distractor": "All chatbots used by businesses with more than ten employees."
+    },
+    {
+      "id": "eu-ai-act-2026-3",
+      "type": "Practical",
+      "question": "What does Article 50(2) require of generative AI providers?",
+      "answer": "Marking synthetic audio, image, video, or text output in a machine-readable way so it can be detected as AI-generated.",
+      "distractor": "Publishing the full training dataset of every model on a public website."
+    },
+    {
+      "id": "eu-ai-act-2026-4",
+      "type": "Scenario-based",
+      "question": "Your team uses a third-party CV-screening tool in hiring. How should you think about your role?",
+      "answer": "You are likely a deployer of a high-risk system, with duties such as human oversight and appropriate use, while the vendor carries provider duties.",
+      "distractor": "You have no duties at all, because only the company that trained the model is regulated."
+    },
+    {
+      "id": "eu-ai-act-2026-5",
+      "type": "Interview",
+      "question": "How would you start an AI Act readiness review for a product?",
+      "answer": "Inventory AI features by purpose and affected people, check prohibited, high-risk, and transparency categories in turn, identify provider or deployer roles, and record decisions with specialist review.",
+      "distractor": "Wait until 2028, since the Digital Omnibus postponed every obligation until then."
+    }
+  ],
+  "sources": [
+    {
+      "title": "European Commission: European approach to artificial intelligence",
+      "url": "https://digital-strategy.ec.europa.eu/en/policies/european-approach-artificial-intelligence"
+    },
+    {
+      "title": "EU AI Act Explorer: Digital Omnibus on AI",
+      "url": "https://artificialintelligenceact.eu/ai-act-explorer/digital-omnibus/"
+    },
+    {
+      "title": "EU AI Act Explorer: Article 50, transparency obligations",
+      "url": "https://artificialintelligenceact.eu/article/50/"
+    },
+    {
+      "title": "EU AI Act Explorer: Annex III, high-risk AI systems",
+      "url": "https://artificialintelligenceact.eu/annex/3/"
+    }
+  ]
+}

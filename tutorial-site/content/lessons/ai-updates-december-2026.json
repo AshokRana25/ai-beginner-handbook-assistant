@@ -1,0 +1,131 @@
+{
+  "id": "ai-updates-december-2026",
+  "category": "generative-ai",
+  "title": "AI updates: December 2026 briefing",
+  "level": "Beginner",
+  "new": true,
+  "description": "What changed in AI models, security, and regulation up to 10 December 2026, and which items actually call for action on your projects.",
+  "prerequisites": "AI updates: November 2026 briefing.",
+  "objectives": [
+    "Summarize the main model, security, and policy changes reported up to 10 December 2026",
+    "Explain what the 5 December cryptography statement does and does not claim",
+    "Identify the EU AI Act obligations that started applying on 2 December 2026",
+    "Use a primary source to settle a date when trackers and official notices disagree"
+  ],
+  "explanation": [
+    "This briefing covers public reporting up to 10 December 2026 and follows on from the November briefing. Each item links to its source. Where only third-party trackers report something, the text says so. Recheck prices, dates, and availability before you rely on them, because they change often.",
+    "Models. Anthropic released Claude Fable 5.2 on 9 November 2026 on all its platforms, priced at $8 per million input tokens and $40 per million output tokens, and says it produces output up to 30% faster than Fable 5.1. Its sibling, Claude Mythos 5.2, is limited to vetted organizations through Anthropic's Life Sciences and Cyber Verification Programs. Google's Gemini 4 family now has several tiers. Gemini 4 Argon, announced on 30 September 2026, is the frontier model for coding, enterprise knowledge work, and cyber defense, launched at an introductory $2 / $10 per million tokens that rises to $4 / $20 afterwards. Gemini 4 Neon, launched on 18 November, sits between the lighter Hydrogen and heavier Carbon tiers at a reported $3 / $15. Trackers also list several open-weight releases in early December, such as Alibaba's Qwen4-35B-A3B and Ai2's Molmo 3. Confirm details on each publisher's model card before you test them.",
+    "Security. On 5 December 2026, Anthropic and OpenAI published a joint statement that researchers at each company, while testing unreleased models, independently found weaknesses in cryptography used to protect the internet. The statement says the weaknesses are in the underlying mathematics, not in particular implementations, that they do not affect NIST's post-quantum standards, and that they are not an immediate threat to the public. Neither company named the affected algorithms. Both have restricted access to the findings and are moving their own systems to post-quantum cryptography in the first half of 2027. Help Net Security also reports a 2 December NSA advisory that tells National Security System owners to speed up the move to post-quantum cryptography. It also reports that on 9 December Anthropic tightened safeguards so its current models refuse cryptanalysis work for all customers. For most teams, the practical step is to inventory where you use public-key cryptography and to ask your vendors about their post-quantum plans. The post-quantum lesson on this site covers this.",
+    "Regulation. The EU's Digital Omnibus on AI (Regulation (EU) 2026/1744) entered into force on 27 July 2026. It changed several AI Act dates. Two new prohibited practices have applied since 2 December 2026: AI systems that generate realistic intimate images of an identifiable person without explicit consent, and AI systems that generate child sexual abuse material. Generative AI systems placed on the market before 2 August 2026 had until 2 December 2026 to meet the Article 50(2) duty to mark synthetic output in a machine-readable way. High-risk obligations now start on 2 December 2027 for Annex III use cases and on 2 August 2028 for AI in products covered by Annex I. The November briefing described a provisional agreement. That agreement is now adopted law.",
+    "Platform changes. OpenAI is winding down its self-serve fine-tuning API. In the notice quoted on OpenAI's developer forum, existing active customers can run training jobs until 6 January 2027, and models that are already fine-tuned keep serving until their base model is retired. Some shutdown trackers report an earlier cutoff of 15 December 2026, but the official text we could read does not show that date. When a secondary source and a primary notice disagree, follow the primary notice and check your own account. If you rely on fine-tuning, the model customization lessons explain alternatives such as prompting, retrieval, and other providers."
+  ],
+  "terms": [
+    {
+      "term": "Post-quantum cryptography (PQC)",
+      "definition": "Public-key algorithms designed to stay secure against attacks by large quantum computers, such as those NIST standardized in FIPS 203, 204, and 205."
+    },
+    {
+      "term": "Prohibited practice",
+      "definition": "Under the EU AI Act, an AI use that is banned outright rather than allowed under conditions."
+    },
+    {
+      "term": "Machine-readable marking",
+      "definition": "Metadata or a watermark embedded in AI-generated content so software can detect that it is synthetic."
+    },
+    {
+      "term": "Primary source",
+      "definition": "The original announcement, legal text, or official notice, as opposed to a report or summary of it."
+    },
+    {
+      "term": "Introductory pricing",
+      "definition": "A temporary launch price that rises to a standard price later; budget against the standard price."
+    }
+  ],
+  "example": "A fictional e-commerce team reads three headlines in one week. For the new mid-tier model, they rerun their 40-case evaluation set and find it matches their current model at a lower standard price, so they plan a gradual switch. For the cryptography statement, they do not panic. They list where they use TLS, signed tokens, and stored encrypted data, and they ask their cloud provider for its post-quantum roadmap. For the EU change, they check whether their product-image generator marks its output, because they sell in the EU. They record each decision with the date and the primary source they used.",
+  "mistakes": [
+    "Budgeting a new model at its introductory price instead of the standard price it moves to later.",
+    "Reading the cryptography statement as 'encryption is broken today' when it explicitly says there is no immediate public threat.",
+    "Assuming every EU AI Act obligation was postponed. Some new prohibitions and marking duties applied from 2 December 2026.",
+    "Acting on a date from a shutdown tracker without checking the provider's own notice."
+  ],
+  "exercise": "Choose one item from this briefing. Find its primary source and write three lines: what changed, who it affects, and the cheapest check you could run this week to see whether it affects your work. Then compare the date in the primary source with one secondary report and note any difference.",
+  "order": 8,
+  "minutes": 12,
+  "reviewed": "2026-12-10",
+  "code": [],
+  "questions": [
+    {
+      "id": "ai-updates-december-2026-1",
+      "type": "Conceptual",
+      "question": "According to the 5 December 2026 joint statement, where are the newly found cryptography weaknesses?",
+      "answer": "In the underlying mathematics of some widely used cryptography, not in particular implementations, and they do not affect NIST's post-quantum standards.",
+      "distractor": "In a single software library bug that a routine patch released the same day fully fixes."
+    },
+    {
+      "id": "ai-updates-december-2026-2",
+      "type": "Practical",
+      "question": "A new model launches at an introductory price that rises later. How should you estimate its cost for a production budget?",
+      "answer": "Use the standard price it moves to after the introductory period, and measure tokens per task on your own workload.",
+      "distractor": "Use the introductory price, because launch prices are usually kept for the life of the model."
+    },
+    {
+      "id": "ai-updates-december-2026-3",
+      "type": "Conceptual",
+      "question": "Which EU AI Act obligations started applying on 2 December 2026 under the Digital Omnibus?",
+      "answer": "New bans on AI that generates non-consensual intimate images or child sexual abuse material, and the marking deadline for generative systems already on the market.",
+      "distractor": "All high-risk system obligations for every Annex III use case, which were brought forward by a year."
+    },
+    {
+      "id": "ai-updates-december-2026-4",
+      "type": "Scenario-based",
+      "question": "A shutdown tracker gives an earlier cutoff date for an API than the provider's own notice. What should you do?",
+      "answer": "Treat the provider's notice and your account messages as authoritative, and plan to migrate before the earliest credible date.",
+      "distractor": "Ignore both dates, because providers always extend deprecation deadlines."
+    },
+    {
+      "id": "ai-updates-december-2026-5",
+      "type": "Interview",
+      "question": "How would you respond if a stakeholder asks whether the December cryptography news means your product is insecure?",
+      "answer": "Explain that the companies report no immediate public threat, then inventory our public-key cryptography use and ask vendors for post-quantum migration plans.",
+      "distractor": "Say all encryption is now broken and switch off every external connection until further notice."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Anthropic: Joint statement from Anthropic and OpenAI on recent advances in cryptography",
+      "url": "https://www.anthropic.com/news/joint-statement-cryptography"
+    },
+    {
+      "title": "Help Net Security: AI models found flaws in internet cryptography, OpenAI and Anthropic confirmed",
+      "url": "https://www.helpnetsecurity.com/2026/12/07/openai-anthropic-ai-models-cryptography-flaws/"
+    },
+    {
+      "title": "SD Times: Anthropic introduces Claude Fable 5.2, Mythos 5.2",
+      "url": "https://sdtimes.com/ai/anthropic-introduces-claude-fable-5-2-mythos-5-2/"
+    },
+    {
+      "title": "Google: Gemini 4 Argon, our next era of frontier intelligence",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-argon/"
+    },
+    {
+      "title": "Android Headlines: Google launches Gemini 4 Neon",
+      "url": "https://androidheadlines.com/2026/11/google-gemini-4-neon-release-pricing-features.html"
+    },
+    {
+      "title": "European Commission: European approach to artificial intelligence",
+      "url": "https://digital-strategy.ec.europa.eu/en/policies/european-approach-artificial-intelligence"
+    },
+    {
+      "title": "EU AI Act Explorer: Digital Omnibus on AI",
+      "url": "https://artificialintelligenceact.eu/ai-act-explorer/digital-omnibus/"
+    },
+    {
+      "title": "OpenAI Developer Community: self-serve fine-tuning availability",
+      "url": "https://community.openai.com/t/openai-s-self-serve-fine-tuning-availability/1380481"
+    },
+    {
+      "title": "AI release tracker: models released in December 2026",
+      "url": "https://www.nocode.mba/ai-release-tracker/2026/12"
+    }
+  ]
+}

@@ -2,14 +2,14 @@ import { icon } from '../icons.js';
 import { store } from '../store.js';
 import { esc, formatDate, levelBadge, toast } from '../utils.js';
 import { data, getCategory, getLesson } from '../data.js';
-import { bookmarkButton, breadcrumbs, lessonCard } from '../components.js';
+import { bookmarkButton, breadcrumbs, lessonCard, questionItem } from '../components.js';
 import { topicSidebar } from './library.js';
 import { notFoundView } from './notfound.js';
 
 const SECTIONS = [
   ['overview', 'Objectives & prerequisites'], ['explanation', 'Explanation'], ['key-terms', 'Key terms'],
   ['example', 'Practical example'], ['mistakes', 'Common mistakes & limitations'], ['quiz', 'Check your understanding'],
-  ['exercise', 'Practice exercise'], ['sources', 'Sources'], ['related', 'Related lessons']
+  ['exercise', 'Practice exercise'], ['more-questions', 'More practice questions'], ['sources', 'Sources'], ['related', 'Related lessons']
 ];
 
 function related(lesson) {
@@ -54,17 +54,18 @@ export function lessonView(id) {
   const prev = data.lessons[idx - 1];
   const next = data.lessons[idx + 1];
   const done = store.isCompleted(lesson.id);
-  const toc = `<ol class="toc-list">${SECTIONS.filter(([s]) => s !== 'related' || related(lesson).length).map(([s, label]) => `<li><a href="#/lesson/${esc(lesson.id)}" data-scroll="${s}">${esc(label)}</a></li>`).join('')}</ol>`;
+  const practice = data.questions.filter(q => q.extra && q.lesson === lesson);
+  const toc = `<ol class="toc-list">${SECTIONS.filter(([s]) => (s !== 'related' || related(lesson).length) && (s !== 'more-questions' || practice.length)).map(([s, label]) => `<li><a href="#/lesson/${esc(lesson.id)}" data-scroll="${s}">${esc(label)}</a></li>`).join('')}</ol>`;
 
   return {
     title: lesson.title,
-    html: `<div class="container page">
+    html: `<div class="read-progress" aria-hidden="true"><span></span></div><div class="container page">
     ${breadcrumbs([['Home', '#/'], ['Topic library', '#/library'], [cat.name, `#/library?category=${cat.id}`], [lesson.title]])}
     <div class="layout-lesson">
       <aside class="sidebar" aria-label="Topics"><h2 class="sidebar-title">Topics</h2>${topicSidebar(cat.id, lesson.id)}</aside>
       <article class="lesson">
         <header class="lesson-head">
-          <p class="eyebrow">${icon(cat.icon, 16)} ${esc(cat.name)}</p>
+          <p class="eyebrow">${icon(cat.icon, 16)} ${esc(cat.name)}${lesson.new ? ' <span class="badge badge-new">New</span>' : ''}</p>
           <h1 tabindex="-1">${esc(lesson.title)}</h1>
           <p class="lead">${esc(lesson.description)}</p>
           <div class="meta">${levelBadge(lesson.level)}<span>${icon('clock', 15)} ${lesson.minutes} min read</span><span>Last reviewed ${formatDate(lesson.reviewed)}</span></div>
@@ -105,6 +106,11 @@ export function lessonView(id) {
           <h2 id="h-exercise">Practice exercise</h2>
           <div class="panel panel-accent">${icon('lightbulb', 20)}<p>${esc(lesson.exercise)}</p></div>
         </section>
+        ${practice.length ? `<section id="more-questions" class="lesson-section" aria-labelledby="h-more">
+          <h2 id="h-more">More practice questions</h2>
+          <p class="muted">Select a question to reveal its answer, or <a href="#/practice?category=${esc(cat.id)}">practise this topic with flashcards</a>.</p>
+          ${practice.map(q => questionItem(q, '', { showLesson: false, idPrefix: 'lesson-' })).join('')}
+        </section>` : ''}
         <section id="sources" class="lesson-section" aria-labelledby="h-sources">
           <h2 id="h-sources">Sources</h2>
           <ul class="sources">${lesson.sources.map(s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.title)}<span class="visually-hidden"> (opens in a new tab)</span></a></li>`).join('')}</ul>
@@ -175,7 +181,23 @@ export function lessonView(id) {
         });
       }, { rootMargin: '-20% 0px -70% 0px' });
       root.querySelectorAll('.lesson-section').forEach(s => observer.observe(s));
-      return () => observer.disconnect();
+
+      // Reading progress bar along the top of the page.
+      const bar = root.querySelector('.read-progress span');
+      const article = root.querySelector('.lesson');
+      let frame = 0;
+      const onScroll = () => {
+        cancelAnimationFrame(frame);
+        frame = requestAnimationFrame(() => {
+          const rect = article.getBoundingClientRect();
+          const total = rect.height - innerHeight;
+          const pct = total > 0 ? Math.min(1, Math.max(0, -rect.top / total)) : 1;
+          bar.style.transform = `scaleX(${pct})`;
+        });
+      };
+      addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+      return () => { observer.disconnect(); removeEventListener('scroll', onScroll); cancelAnimationFrame(frame); };
     }
   };
 }

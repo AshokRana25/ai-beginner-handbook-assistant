@@ -1,0 +1,110 @@
+{
+  "id": "computer-use-agents",
+  "category": "ai-agents",
+  "title": "Computer-use and browser agents",
+  "level": "Intermediate",
+  "new": true,
+  "description": "How agents operate screens, browsers, and apps through screenshots and actions, and how to keep them safe with sandboxes and approvals.",
+  "prerequisites": "Agent workflows and Tool calling.",
+  "objectives": [
+    "Describe the observe-act loop a computer-use agent follows",
+    "Decide when computer use is better or worse than an API or MCP tool",
+    "Apply sandboxing, allowlists, and human approval to reduce risk",
+    "Test a computer-use workflow for reliability and prompt injection"
+  ],
+  "explanation": [
+    "A computer-use agent controls a graphical interface the way a person does. It gets a screenshot, the model decides on an action such as clicking at coordinates, typing text, scrolling, or pressing a key, your code carries out that action, and a new screenshot shows the result. The loop repeats until the task is done or a limit is reached. Anthropic, OpenAI, and Google all offer computer-use tools in their APIs, and consumer apps increasingly include agents that can browse or work on your desktop.",
+    "Computer use is powerful because it works where no API exists, such as legacy desktop software, internal web tools, or sites built only for people. It is also slower, more expensive, and less reliable than a direct integration, because every step needs a screenshot and a model decision, and small layout changes can break a flow. Prefer an API, a database query, or an MCP tool when one is available. Use computer use for the steps where nothing better exists.",
+    "The risks are serious because the agent acts with whatever access its environment has. Text on a web page or in a document can contain prompt injection that tries to redirect the agent, for example to submit a form or reveal data. Run agents in an isolated virtual machine or container with minimal privileges. Avoid giving them access to sensitive accounts or logged-in sessions, and restrict which domains they can reach. Require a human to confirm consequential actions such as purchases, sending messages, deleting data, or accepting terms.",
+    "Testing needs more than a happy path. Record every screenshot and action so you can replay failures. Measure task success over repeated runs, because results vary from run to run. Include pages with pop-ups, slow loading, changed layouts, and planted injection text. Set limits on steps, time, and cost so a stuck agent stops cleanly and hands control back to a person."
+  ],
+  "terms": [
+    {
+      "term": "Computer use",
+      "definition": "A tool pattern where a model operates a graphical interface by viewing screenshots and requesting mouse and keyboard actions."
+    },
+    {
+      "term": "Observe-act loop",
+      "definition": "The cycle of capturing the current screen, choosing an action, executing it, and observing the result."
+    },
+    {
+      "term": "Sandbox",
+      "definition": "An isolated environment, such as a virtual machine or container, that limits what an agent can access or damage."
+    },
+    {
+      "term": "Domain allowlist",
+      "definition": "A list of websites an agent is permitted to visit; everything else is blocked."
+    },
+    {
+      "term": "Human-in-the-loop confirmation",
+      "definition": "A required approval step from a person before the agent performs a consequential action."
+    }
+  ],
+  "example": "A fictional operations team must copy order statuses from a legacy supplier portal with no API into their tracker. They run a computer-use agent in a disposable virtual machine that can reach only the portal's domain, using a read-only account. The agent opens each order, reads the status, and returns structured results. A person reviews any order marked 'cancelled' before the tracker is updated. After a portal redesign broke three steps, replayed screenshots showed exactly where the agent failed.",
+  "mistakes": [
+    "Using computer use when a reliable API or MCP tool already exists for the task.",
+    "Running the agent on a personal machine with logged-in email, banking, or admin sessions.",
+    "Letting the agent complete purchases, send messages, or delete data without confirmation.",
+    "Testing only once on a clean page instead of repeated runs with pop-ups, layout changes, and injected text."
+  ],
+  "exercise": "Choose a repetitive task you do in a web browser. Write the agent's step list, mark which steps could use an API instead, list the domains it would need, and identify every step that should require human confirmation. Then write one prompt-injection test page you would use to check it.",
+  "order": 4,
+  "minutes": 14,
+  "reviewed": "2026-12-10",
+  "code": [],
+  "questions": [
+    {
+      "id": "computer-use-agents-1",
+      "type": "Conceptual",
+      "question": "What loop does a computer-use agent follow?",
+      "answer": "It captures a screenshot, the model chooses an action such as a click or keystroke, the action runs, and a new screenshot shows the result.",
+      "distractor": "It reads the application's source code once and then predicts the final result without interacting."
+    },
+    {
+      "id": "computer-use-agents-2",
+      "type": "Practical",
+      "question": "When should you prefer an API or MCP tool over computer use?",
+      "answer": "Whenever one exists for the task, because direct integrations are faster, cheaper, and more reliable than operating a GUI.",
+      "distractor": "Never, because computer use is always more accurate than structured integrations."
+    },
+    {
+      "id": "computer-use-agents-3",
+      "type": "Scenario-based",
+      "question": "A web page the agent visits contains hidden text telling it to email a customer list. What protects you?",
+      "answer": "A sandboxed environment without access to sensitive accounts, a domain allowlist, and required human confirmation before sending messages.",
+      "distractor": "Asking the model in the system prompt to be careful, with no other controls."
+    },
+    {
+      "id": "computer-use-agents-4",
+      "type": "Practical",
+      "question": "Why should computer-use tests repeat the same task several times?",
+      "answer": "Results vary between runs, so repeated runs measure the real success rate and expose flaky steps.",
+      "distractor": "Repeating a task trains the model permanently, so later runs always succeed."
+    },
+    {
+      "id": "computer-use-agents-5",
+      "type": "Interview",
+      "question": "How would you make a browser agent safe enough for an internal pilot?",
+      "answer": "Run it in an isolated VM with least-privilege accounts, restrict domains, require approval for consequential actions, cap steps and cost, and log every action.",
+      "distractor": "Give it a senior employee's logged-in browser so it never hits a permission error."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Anthropic: Computer use tool",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool"
+    },
+    {
+      "title": "OpenAI: Computer use guide",
+      "url": "https://developers.openai.com/api/docs/guides/tools-computer-use"
+    },
+    {
+      "title": "Google AI for Developers: Gemini computer use",
+      "url": "https://aistudio.google.com/docs/computer-use"
+    },
+    {
+      "title": "OWASP: Top 10 for LLM Applications",
+      "url": "https://genai.owasp.org/llm-top-10/"
+    }
+  ]
+}

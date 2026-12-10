@@ -1,0 +1,106 @@
+{
+  "id": "reasoning-models",
+  "category": "generative-ai",
+  "title": "Reasoning models and thinking budgets",
+  "level": "Intermediate",
+  "new": true,
+  "description": "How models that think before answering trade extra tokens and latency for accuracy, and how to choose a thinking level for each task.",
+  "prerequisites": "What is a large language model? and Sampling, temperature & hallucinations.",
+  "objectives": [
+    "Explain what a reasoning (thinking) model does differently from a direct-answer model",
+    "Describe how a thinking budget or effort setting affects quality, latency, and cost",
+    "Choose a thinking level for a task with an evaluation, not a guess",
+    "Handle thinking output safely in an application"
+  ],
+  "explanation": [
+    "Most current frontier models can spend extra computation on a problem before giving the final answer. The model generates intermediate reasoning tokens, sometimes called thinking, to break the problem down, try approaches, and check its work. Providers expose this in different ways. Anthropic's current models use adaptive thinking, where the model decides how much to think, guided by an effort setting; its older extended thinking mode with a fixed token budget is deprecated. OpenAI uses a reasoning effort setting, and Google's Gemini API offers thinking levels, with budgets for some model families. The names differ, but the idea is the same: more thinking usually helps on multi-step problems and costs more time and tokens.",
+    "Thinking tokens are usually billed as output tokens, even when the provider shows only a summary of them or none at all. A request that returns a 200-token answer may have used thousands of thinking tokens. This is the main surprise for teams moving from simple chat models. Log total output tokens per request, not just the length of the visible answer, and set a maximum so a single hard request cannot use an unlimited budget.",
+    "Thinking does not help every task. Classification, extraction, short rewrites, and simple lookups often score the same with little or no thinking, but they get slower and more expensive. Math, code changes across several files, planning with constraints, and careful analysis of long documents tend to benefit more. The reliable way to decide is to run your evaluation set at two or three thinking levels and plot quality against cost and latency. Then pick the lowest level that meets your quality bar.",
+    "Treat reasoning output as working notes, not as a guaranteed explanation. Providers note that summarized or visible thinking may not fully reflect how the model reached its answer. Do not show raw thinking to end users unless you have reviewed what it might contain. Do not parse it for business logic. If you need a structured result, ask for it in the final answer with a schema. Some APIs also require you to pass earlier thinking blocks back unchanged in multi-turn or tool-use conversations, so follow your provider's documentation for that."
+  ],
+  "terms": [
+    {
+      "term": "Reasoning model",
+      "definition": "A model that can generate intermediate thinking tokens before its final answer to improve multi-step problem solving."
+    },
+    {
+      "term": "Thinking budget",
+      "definition": "A limit on how many tokens the model may spend on reasoning for one request."
+    },
+    {
+      "term": "Reasoning effort",
+      "definition": "A coarse setting, such as low, medium, or high, that controls how much a model thinks before answering."
+    },
+    {
+      "term": "Test-time compute",
+      "definition": "Extra computation spent while answering a request, as opposed to during training."
+    },
+    {
+      "term": "Time to first token",
+      "definition": "How long a user waits before any output appears; thinking usually increases it."
+    }
+  ],
+  "example": "A fictional support team tests one model on 60 tickets at three thinking levels. Low thinking classifies ticket type just as accurately as high thinking at a third of the cost, so classification uses low. Drafting multi-step refund explanations improves from 78% to 91% acceptable at medium thinking, and high adds only one more point while doubling latency. The team picks medium for refunds, sets a token cap, and logs thinking tokens per request on their cost dashboard.",
+  "mistakes": [
+    "Measuring cost by the length of the visible answer and missing the thinking tokens billed as output.",
+    "Turning thinking to the maximum for every request, including simple classification and extraction.",
+    "Showing raw reasoning text to customers without reviewing what it might reveal.",
+    "Parsing the thinking text for decisions instead of requesting a structured final answer."
+  ],
+  "exercise": "Take five tasks you would give an AI model, from simple to hard. For each, predict whether more thinking would help and why. If you have access to a model with a thinking setting, run the two hardest tasks at a low and a high level and record quality, latency, and total output tokens.",
+  "order": 6,
+  "minutes": 13,
+  "reviewed": "2026-12-10",
+  "code": [],
+  "questions": [
+    {
+      "id": "reasoning-models-1",
+      "type": "Conceptual",
+      "question": "What does a reasoning model do before giving its final answer?",
+      "answer": "It generates intermediate thinking tokens to break down the problem, try approaches, and check its work.",
+      "distractor": "It searches the internet for a matching answer and copies it without generating any text."
+    },
+    {
+      "id": "reasoning-models-2",
+      "type": "Practical",
+      "question": "Why can a short visible answer from a reasoning model still be expensive?",
+      "answer": "Thinking tokens are typically billed as output tokens even when they are hidden or summarized.",
+      "distractor": "Providers charge a fixed premium per word of visible answer for every reasoning model."
+    },
+    {
+      "id": "reasoning-models-3",
+      "type": "Scenario-based",
+      "question": "Your ticket classifier is accurate at low thinking but slow and costly at high thinking. What should you do?",
+      "answer": "Use the lowest thinking level that meets the quality bar on your evaluation set, and keep higher levels for harder tasks.",
+      "distractor": "Keep high thinking for everything, because more reasoning always produces better results."
+    },
+    {
+      "id": "reasoning-models-4",
+      "type": "Conceptual",
+      "question": "Why should visible reasoning text not be treated as a guaranteed explanation of the model's decision?",
+      "answer": "Providers note that thinking output or summaries may not fully reflect how the model actually reached its answer.",
+      "distractor": "Reasoning text is always an exact, audited record of every internal calculation."
+    },
+    {
+      "id": "reasoning-models-5",
+      "type": "Interview",
+      "question": "How would you choose a thinking level for a new AI feature?",
+      "answer": "Run the evaluation set at several levels, compare quality against latency and cost, and pick the cheapest level that meets the target.",
+      "distractor": "Pick the highest level the provider offers so we never need to revisit the decision."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Anthropic: Extended and adaptive thinking",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/extended-thinking"
+    },
+    {
+      "title": "OpenAI: Reasoning models guide",
+      "url": "https://developers.openai.com/api/docs/guides/reasoning"
+    },
+    {
+      "title": "Google AI for Developers: Gemini thinking",
+      "url": "https://aistudio.google.com/docs/thinking"
+    }
+  ]
+}

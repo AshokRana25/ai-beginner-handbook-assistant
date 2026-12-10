@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 
 const curriculum = JSON.parse(fs.readFileSync(new URL('../public/content/curriculum.json', import.meta.url), 'utf8'));
 const isNarrow = page => page.viewportSize().width < 1000;
+const allQuestions = () => curriculum.lessons.flatMap(l => [...l.questions, ...l.practice]);
 
 async function openNav(page) {
   if (isNarrow(page)) await page.getByRole('button', { name: 'Menu' }).click();
@@ -11,10 +12,12 @@ async function openNav(page) {
 
 test.describe('content', () => {
   test('publishes the required scope', () => {
-    expect(curriculum.lessons).toHaveLength(66);
-    const questions = curriculum.lessons.flatMap(l => l.questions);
-    expect(questions).toHaveLength(330);
+    expect(curriculum.lessons).toHaveLength(73);
+    expect(curriculum.lessons.flatMap(l => l.questions)).toHaveLength(365);
+    const questions = allQuestions();
+    expect(questions).toHaveLength(469);
     expect(new Set(questions.map(q => q.question)).size).toBe(questions.length);
+    expect(new Set(questions.map(q => q.id)).size).toBe(questions.length);
     expect(curriculum.categories).toHaveLength(17);
     expect(curriculum.categories.flatMap(c => c.planned)).toEqual([]);
     for (const lesson of curriculum.lessons) expect(lesson.roles.length, lesson.id).toBeGreaterThan(0);
@@ -34,7 +37,7 @@ test('home page shows paths, categories, featured tutorials and Start Learning',
 
 test('main navigation reaches every page', async ({ page }) => {
   await page.goto('/');
-  const pages = [['Topics', 'Topic library'], ['Q&A', 'Questions & answers'], ['Paths', 'Learning paths'], ['Projects', 'Practice projects'], ['My learning', 'My learning'], ['Home', /Learn AI/]];
+  const pages = [['Topics', 'Topic library'], ['Q&A', 'Questions & answers'], ['Paths', 'Learning paths'], ['Projects', 'Practice projects'], ['Practice', 'Practice mode'], ['My learning', 'My learning'], ['Home', /Learn AI/]];
   for (const [link, heading] of pages) {
     await openNav(page);
     await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: link, exact: true }).click();
@@ -84,9 +87,9 @@ test('global search covers tutorials and questions with content type filter', as
 
 test('questions page filters, groups and expands answers', async ({ page }) => {
   await page.goto('/#/questions');
-  await expect(page.locator('.qa')).toHaveCount(curriculum.lessons.length * 5);
+  await expect(page.locator('.qa')).toHaveCount(allQuestions().length);
   await page.getByLabel('Type', { exact: true }).selectOption('Interview');
-  const interview = curriculum.lessons.flatMap(l => l.questions).filter(q => q.type === 'Interview').length;
+  const interview = allQuestions().filter(q => q.type === 'Interview').length;
   await expect(page.locator('.qa')).toHaveCount(interview);
   await page.getByLabel('Group by').selectOption('level');
   await expect(page.locator('.qa-group h2').first()).toContainText('Beginner');
@@ -306,6 +309,7 @@ test('invalid JSON and null storage fields recover without a storage warning', a
 
 test('role groups have unique IDs and keep repeated bookmark controls in sync', async ({ page }) => {
   await page.goto('/#/questions?group=role');
+  await expect(page.locator('.qa-group').first()).toBeVisible();
   const ids = await page.locator('[id]').evaluateAll(nodes => nodes.map(node => node.id));
   expect(new Set(ids).size).toBe(ids.length);
   const shared = curriculum.lessons.find(lesson => lesson.roles.length > 1).questions[0];
@@ -367,7 +371,7 @@ test('interview topic includes the published workshop and interview question lin
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Interview preparation');
   await expect(page.getByRole('link', { name: 'Role-based mock interviews', exact: true })).toBeVisible();
   await page.getByRole('link', { name: /Browse interview questions/ }).click();
-  await expect(page.locator('.qa')).toHaveCount(curriculum.lessons.flatMap(l => l.questions).filter(q => q.type === 'Interview').length);
+  await expect(page.locator('.qa')).toHaveCount(allQuestions().filter(q => q.type === 'Interview').length);
 });
 
 test('production bundle works under a nested static hosting path', async ({ page }, testInfo) => {
@@ -387,9 +391,82 @@ test('production bundle works under a nested static hosting path', async ({ page
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
   await page.screenshot({ path: testInfo.outputPath('lesson.png'), fullPage: true });
   await page.getByRole('link', { name: 'AI Learning Hub home' }).click();
-  await expect(page.locator('.stats').first()).toContainText('330');
+  await expect(page.locator('.stats').first()).toContainText(String(allQuestions().length));
   await page.screenshot({ path: testInfo.outputPath('home.png'), fullPage: true });
   await page.getByRole('button', { name: 'Switch to dark mode' }).click();
   await page.screenshot({ path: testInfo.outputPath('home-dark.png'), fullPage: true });
   expect(errors).toEqual([]);
+});
+
+test('home playground demos respond to input', async ({ page }) => {
+  await page.goto('/');
+  const pg = page.locator('.playground');
+  await pg.getByLabel('Type or paste any text').fill('Hello tokenization world');
+  await expect(pg.locator('#pg-token-stats')).toContainText('24 characters');
+  await expect(pg.locator('.tok').first()).toHaveText('Hello');
+
+  await pg.getByRole('tab', { name: 'Temperature' }).click();
+  await expect(pg.getByRole('tabpanel', { name: 'Temperature' })).toBeVisible();
+  await pg.getByRole('slider', { name: /Temperature/ }).fill('0');
+  await expect(pg.locator('.pg-bars li').first()).toContainText('100%');
+  await pg.getByRole('button', { name: 'Sample next word' }).click();
+  await expect(pg.locator('#pg-pick')).toHaveText('cat');
+
+  await pg.getByRole('tab', { name: 'Embeddings' }).click();
+  await pg.getByRole('button', { name: 'invoice', exact: true }).click();
+  await expect(pg.locator('#pg-neighbours li').first()).toContainText('refund');
+});
+
+test('home shows the latest briefing and new lessons', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByRole('heading', { name: /What.s new/ })).toBeVisible();
+  await expect(page.locator('.briefing-card')).toContainText('December 2026');
+  const fresh = curriculum.lessons.filter(l => l.new && l.id !== 'ai-updates-december-2026');
+  await expect(page.locator('.new-grid .lesson-card')).toHaveCount(fresh.length);
+  await expect(page.locator('.new-grid .badge-new').first()).toBeVisible();
+});
+
+test('practice flashcards flip, grade and finish a deck', async ({ page }) => {
+  const lessons = curriculum.lessons.filter(l => l.category === 'model-context-protocol');
+  const total = lessons.reduce((n, l) => n + l.questions.length + l.practice.length, 0);
+  const size = Math.min(20, total);
+  await page.goto('/#/practice?category=model-context-protocol');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Practice mode');
+  await expect(page.locator('.result-count')).toContainText(`Card 1 of ${size}`);
+  await page.getByRole('button', { name: 'Show answer' }).click();
+  await expect(page.locator('.flashcard')).toHaveClass(/is-flipped/);
+  await page.getByRole('button', { name: 'Review again' }).click();
+  await expect(page.locator('.tally-again')).toContainText('1 to review');
+  await page.locator('body').click({ position: { x: 5, y: 5 } });
+  await page.keyboard.press('Space');
+  await expect(page.locator('.flashcard')).toHaveClass(/is-flipped/);
+  await page.keyboard.press('2');
+  await expect(page.locator('.tally-known')).toContainText('1 known');
+  for (let i = 2; i < size; i++) await page.getByRole('button', { name: 'Skip to next card' }).click();
+  await expect(page.getByRole('heading', { name: 'Deck complete' })).toBeVisible();
+  await page.getByRole('button', { name: /Review 1 card/ }).click();
+  await expect(page.locator('.result-count')).toContainText('Card 1 of 1');
+});
+
+test('practice quick quiz scores answers and shows results', async ({ page }) => {
+  await page.goto('/#/practice?mode=quiz&role=qa');
+  await expect(page.locator('.result-count')).toContainText('Question 1 of 10');
+  for (let i = 0; i < 10; i++) {
+    const text = await page.locator('.quiz-card-q').textContent();
+    const q = allQuestions().find(x => x.question === text);
+    await page.locator('[data-option]').nth(q.correct).click();
+    await expect(page.locator('.quiz-feedback')).toContainText('Correct!');
+    await page.locator('[data-next]').click();
+  }
+  await expect(page.locator('.score-ring')).toContainText('10/10');
+  await expect(page.getByRole('heading', { name: 'Great work!' })).toBeVisible();
+});
+
+test('lessons with a practice bank list extra questions', async ({ page }) => {
+  const lesson = curriculum.lessons.find(l => l.id === 'reasoning-models');
+  await page.goto(`/#/lesson/${lesson.id}`);
+  await expect(page.locator('.lesson-head .badge-new')).toBeVisible();
+  await expect(page.getByRole('heading', { level: 2, name: 'More practice questions' })).toBeVisible();
+  await expect(page.locator('#more-questions .qa')).toHaveCount(lesson.practice.length);
+  await expect(page.locator('.read-progress')).toBeAttached();
 });
